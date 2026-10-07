@@ -1,15 +1,15 @@
 package pgu.monin.labs
 
-import android.app.Activity
-import android.content.ContentValues.TAG
 import android.os.Bundle
 import android.util.Log
+import androidx.appcompat.app.AppCompatActivity
 
-class HomeActivity : Activity() {
+class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.i(TAG,"$TAG onCreate")
-
-        setContentView(R.layout.activity_project)
+        setContentView(R.layout.activity_home)
+        Log.i(TAG, "HelloActivity onCreate")
     }
+
+    companion object { private const val TAG = "HelloActivity" }
 }
