@@ -13,12 +13,12 @@ class RegisterActivity : AppCompatActivity() {
         setContentView(R.layout.activity_register)
         Log.i(TAG, "RegisterActivity onCreate")
 
-        val editLogin    = findViewById<EditText>(R.id.editLogin)
+        val editLogin = findViewById<EditText>(R.id.editLogin)
         val editPassword = findViewById<EditText>(R.id.editPassword)
         val editFullName = findViewById<EditText>(R.id.editFullName)
-        val editBirth    = findViewById<EditText>(R.id.editBirthDate)
-        val radioGender  = findViewById<RadioGroup>(R.id.radioGender)
-        val imageAvatar  = findViewById<ImageView>(R.id.imageAvatar)
+        val editBirth = findViewById<EditText>(R.id.editBirthDate)
+        val radioGender = findViewById<RadioGroup>(R.id.radioGender)
+        val imageAvatar = findViewById<ImageView>(R.id.imageAvatar)
 
         findViewById<Button>(R.id.buttonPickAvatar).setOnClickListener {
             Log.i(TAG, "buttonPickAvatar clicked")
@@ -43,9 +43,9 @@ class RegisterActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.buttonRegister).setOnClickListener {
             val gender = when (radioGender.checkedRadioButtonId) {
-                R.id.radioMale   -> "М"
+                R.id.radioMale -> "М"
                 R.id.radioFemale -> "Ж"
-                else             -> "не указан"
+                else -> "не указан"
             }
             Log.i(
                 TAG,
@@ -58,5 +58,7 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    companion object { private const val TAG = "RegisterActivity" }
+    companion object {
+        private const val TAG = "RegisterActivity"
+    }
 }

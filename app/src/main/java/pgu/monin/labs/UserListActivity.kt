@@ -36,5 +36,7 @@ class UserListActivity : AppCompatActivity() {
         }
     }
 
-    companion object { private const val TAG = "UserListActivity" }
+    companion object {
+        private const val TAG = "UserListActivity"
+    }
 }
