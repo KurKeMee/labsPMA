@@ -23,7 +23,6 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
         Log.i(TAG, "RegisterActivity onCreate")
-
         editLogin = findViewById(R.id.editLogin)
         editPassword = findViewById(R.id.editPassword)
         editFullName = findViewById(R.id.editFullName)

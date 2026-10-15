@@ -2,6 +2,7 @@ package pgu.monin.labs.settings
 
 import android.os.Bundle
 import android.util.Log
+import android.widget.Button
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +36,10 @@ class SettingsActivity : AppCompatActivity() {
             Log.i(TAG, "theme changed: $mode")
             prefs.edit { putInt(KEY_THEME, mode) }
             AppCompatDelegate.setDefaultNightMode(mode)
+        }
+
+        findViewById<Button>(R.id.buttonReturnMenu).setOnClickListener {
+            onBackPressed()
         }
     }
 

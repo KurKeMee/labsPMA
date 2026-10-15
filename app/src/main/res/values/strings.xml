@@ -13,6 +13,7 @@
     <string name="button_profile">Профиль</string>
     <string name="button_settings">Настройки</string>
     <string name="button_report">Сообщить о проблеме</string>
+    <string name="button_return_menu">В меню</string>
 
     <string name="settings_title">Настройки</string>
     <string name="settings_theme">Тема оформления</string>

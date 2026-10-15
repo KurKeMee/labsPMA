@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import pgu.monin.labs.menu.MenuActivity
+import pgu.monin.labs.profile.ProfileActivity
 import pgu.monin.labs.profile.RegisterActivity
 
 class WelcomeActivity : AppCompatActivity() {
@@ -30,7 +31,10 @@ class WelcomeActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.buttonLogin).setOnClickListener {
             Log.i(TAG, "login clicked: ${editLogin.text}")
-            startActivity(Intent(this, MenuActivity::class.java))
+            val intent = Intent(this, ProfileActivity::class.java).apply {
+                putExtra("login", editLogin.text.toString())
+            }
+            startActivity(intent)
         }
 
         findViewById<Button>(R.id.buttonRegister).setOnClickListener {

@@ -18,6 +18,11 @@ class MenuActivity : AppCompatActivity() {
         setContentView(R.layout.activity_menu)
         Log.i(TAG, "onCreate")
 
+        val login = intent.getStringExtra("login") ?: "не заполнено"
+        val fio = intent.getStringExtra("fio") ?: "не заполнено"
+        val birth = intent.getStringExtra("birth") ?: "не заполнено"
+        val gender = intent.getStringExtra("gender") ?: "не заполнено"
+
         findViewById<Button>(R.id.buttonStart).setOnClickListener {
             Log.i(TAG, "start clicked")
             startActivity(Intent(this, UserListActivity::class.java))
@@ -25,7 +30,13 @@ class MenuActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.buttonProfile).setOnClickListener {
             Log.i(TAG, "profile clicked")
-            startActivity(Intent(this, ProfileActivity::class.java))
+            val intent = Intent(this, ProfileActivity::class.java).apply {
+                putExtra("login", login)
+                putExtra("fio", fio)
+                putExtra("birth", birth)
+                putExtra("gender", gender)
+            }
+            startActivity(intent)
         }
 
         findViewById<Button>(R.id.buttonSettings).setOnClickListener {
