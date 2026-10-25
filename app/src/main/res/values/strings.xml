@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">MoninLabsPMA</string>
+
+    <string name="welcome_title">Добро пожаловать!</string>
+    <string name="hint_login">Логин</string>
+    <string name="hint_password">Пароль</string>
+    <string name="button_login">Вход</string>
+    <string name="button_register">Регистрация</string>
+    <string name="button_exit">Выход</string>
+
+    <string name="menu_title">Меню</string>
+    <string name="button_start">Старт</string>
+    <string name="button_profile">Профиль</string>
+    <string name="button_settings">Настройки</string>
+    <string name="button_report">Сообщить о проблеме</string>
+    <string name="button_return_menu">В меню</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема оформления</string>
+    <string name="theme_light">День</string>
+    <string name="theme_dark">Ночь</string>
+
+    <string name="register_title">Регистрация</string>
+    <string name="profile_title">Профиль</string>
+    <string name="label_login">Логин</string>
+    <string name="label_fio">ФИО</string>
+    <string name="label_birthdate">Дата рождения</string>
+    <string name="label_gender">Пол</string>
+</resources>
