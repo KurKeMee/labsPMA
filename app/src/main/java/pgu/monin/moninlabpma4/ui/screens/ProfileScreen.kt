@@ -13,9 +13,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pgu.monin.moninlabpma4.R
+import pgu.monin.moninlabpma4.data.User
 
 @Composable
-fun ProfileScreen(userData: UserData, onBack: () -> Unit) {
+fun ProfileScreen(
+    user: User?,
+    isCurrentUserAdmin: Boolean,
+    isTargetAdmin: Boolean,
+    onMakeAdminClick: () -> Unit,
+    onBack: () -> Unit
+) {
+    if (user == null) return
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -29,16 +38,25 @@ fun ProfileScreen(userData: UserData, onBack: () -> Unit) {
             modifier = Modifier
                 .size(120.dp)
                 .clip(CircleShape)
-                .background(Color(userData.avatarColor))
+                .background(Color(user.avatarColor))
         )
 
         Spacer(Modifier.height(16.dp))
-        Text("${stringResource(R.string.label_login)}: ${userData.login}")
-        Text("${stringResource(R.string.label_fio)}: ${userData.fio}")
-        Text("${stringResource(R.string.label_birthdate)}: ${userData.birth}")
-        Text("${stringResource(R.string.label_gender)}: ${userData.gender}")
+        Text("${stringResource(R.string.label_login)}: ${user.login}")
+        Text("${stringResource(R.string.label_fio)}: ${user.fio}")
+        Text("${stringResource(R.string.label_birthdate)}: ${user.birth}")
+        Text("${stringResource(R.string.label_gender)}: ${user.gender}")
 
         Spacer(Modifier.height(24.dp))
+        Text("Статус: ${if (isTargetAdmin) "Администратор" else "Пользователь"}")
+
+        if (isCurrentUserAdmin && !isTargetAdmin) {
+            Button(onClick = onMakeAdminClick) {
+                Text("Сделать администратором")
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
         Button(onClick = onBack) { Text("Назад") }
     }
 }

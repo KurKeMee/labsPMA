@@ -13,10 +13,11 @@ import pgu.monin.moninlabpma4.R
 
 @Composable
 fun MenuScreen(
+    isAdmin: Boolean,
     onStart: () -> Unit,
     onProfile: () -> Unit,
     onSettings: () -> Unit,
-    onReport: () -> Unit,
+    onAdmin: () -> Unit,
     onExit: () -> Unit
 ) {
     Column(
@@ -42,12 +43,14 @@ fun MenuScreen(
             modifier = Modifier.fillMaxWidth()
         ) { Text(stringResource(R.string.button_settings)) }
         Button(
-            onClick = onReport,
-            modifier = Modifier.fillMaxWidth()
-        ) { Text(stringResource(R.string.button_report)) }
-        Button(
             onClick = onExit,
             modifier = Modifier.fillMaxWidth()
         ) { Text(stringResource(R.string.button_exit)) }
+
+        if (isAdmin) {
+            Button(onClick = onAdmin, modifier = Modifier.fillMaxWidth()) {
+                Text("Администрирование")
+            }
+        }
     }
 }

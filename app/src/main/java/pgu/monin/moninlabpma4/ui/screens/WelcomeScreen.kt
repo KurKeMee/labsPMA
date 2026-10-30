@@ -1,5 +1,6 @@
 package pgu.monin.moninlabpma4.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,21 +11,24 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pgu.monin.moninlabpma4.R
+import pgu.monin.moninlabpma4.ui.AppViewModel
 
 @Composable
 fun WelcomeScreen(
-    onLogin: () -> Unit,
-    onRegister: () -> Unit,
-    onExit: () -> Unit
+    viewModel: AppViewModel,
+    onLoginSuccess: () -> Unit,
+    onRegister: () -> Unit
 ) {
     var login by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -65,18 +69,25 @@ fun WelcomeScreen(
         Spacer(Modifier.height(24.dp))
 
         Button(
-            onClick = onLogin,
+            onClick = {
+                viewModel.login(
+                    login, password,
+                    onSuccess = onLoginSuccess,
+                    onError = {
+                        Toast.makeText(
+                            context,
+                            "Неверный логин или пароль",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            },
             modifier = Modifier.fillMaxWidth()
-        ) { Text(stringResource(R.string.button_login)) }
+        ) { Text("Войти") }
 
         Button(
             onClick = onRegister,
             modifier = Modifier.fillMaxWidth()
         ) { Text(stringResource(R.string.button_register)) }
-
-        Button(
-            onClick = onExit,
-            modifier = Modifier.fillMaxWidth()
-        ) { Text(stringResource(R.string.button_exit)) }
     }
 }
