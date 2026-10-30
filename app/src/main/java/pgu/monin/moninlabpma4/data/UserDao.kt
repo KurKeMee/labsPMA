@@ -22,4 +22,7 @@ interface UserDao {
 
     @Query("UPDATE users SET isAdmin = 1 WHERE id = :userId")
     suspend fun makeAdmin(userId: Int)
+
+    @Query("UPDATE users SET description = :description WHERE id = :userId")
+    suspend fun descriptionChange(description: String, userId: Int)
 }

@@ -55,6 +55,13 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun changeDescription(description: String, userId: Int){
+        viewModelScope.launch {
+            dao.descriptionChange(description, userId)
+            currentUser = currentUser?.copy(description = description)
+        }
+    }
+
     fun logout() {
         currentUser?.let { user ->
             AuthLogger.log(getApplication(), "Выход из системы: ${user.login}")

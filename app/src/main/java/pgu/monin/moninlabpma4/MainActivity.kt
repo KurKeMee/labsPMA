@@ -71,6 +71,7 @@ class MainActivity : ComponentActivity() {
                             user = targetProfileUser,
                             isCurrentUserAdmin = viewModel.currentUser?.isAdmin == true,
                             isTargetAdmin = targetProfileUser?.isAdmin == true,
+                            viewModel = viewModel,
                             onMakeAdminClick = {
                                 targetProfileUser?.let { viewModel.makeAdmin(it.id) }
                             },

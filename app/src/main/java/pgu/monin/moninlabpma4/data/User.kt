@@ -11,6 +11,7 @@ data class User(
     val fio: String,
     val birth: String,
     val gender: String,
+    val description: String,
     val avatarColor: Int,
     var isAdmin: Boolean = false
 )

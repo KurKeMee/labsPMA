@@ -35,7 +35,6 @@ fun AdminScreen(
                         .fillMaxWidth()
                         .clickable { onUserClick(user) }
                         .padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    // Аватарка
                     Box(modifier = Modifier.size(40.dp).clip(CircleShape).background(Color(user.avatarColor)))
                     Spacer(Modifier.width(16.dp))
                     Column {

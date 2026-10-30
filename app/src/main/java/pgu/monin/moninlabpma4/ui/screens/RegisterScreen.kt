@@ -38,7 +38,7 @@ fun RegisterScreen(
     var fio by rememberSaveable { mutableStateOf("") }
     var birth by rememberSaveable { mutableStateOf("") }
     var gender by rememberSaveable { mutableStateOf("") }
-    var avatarColor by rememberSaveable { mutableStateOf(avatarColors.first()) }
+    var avatarColor by rememberSaveable { mutableIntStateOf(avatarColors.first()) }
 
     var showDatePicker by remember { mutableStateOf(false) }
 
@@ -178,7 +178,8 @@ fun RegisterScreen(
                     fio = fio,
                     birth = birth,
                     gender = gender,
-                    avatarColor = avatarColor
+                    avatarColor = avatarColor,
+                    description = ""
                 )
                 viewModel.register(newUser) {
                     onRegisterSuccess()
