@@ -68,26 +68,29 @@ fun WelcomeScreen(
         )
         Spacer(Modifier.height(24.dp))
 
-        Button(
-            onClick = {
-                viewModel.login(
-                    login, password,
-                    onSuccess = onLoginSuccess,
-                    onError = {
-                        Toast.makeText(
-                            context,
-                            "Неверный логин или пароль",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                )
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Войти") }
+        if (viewModel.isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+            Spacer(Modifier.height(16.dp))
+        } else {
+            Button(
+                onClick = {
+                    viewModel.login(login, password,
+                        onSuccess = onLoginSuccess,
+                        onError = {
+                            Toast.makeText(context, "Неверный логин или пароль", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Войти") }
+        }
 
         Button(
             onClick = onRegister,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !viewModel.isLoading
         ) { Text(stringResource(R.string.button_register)) }
     }
 }

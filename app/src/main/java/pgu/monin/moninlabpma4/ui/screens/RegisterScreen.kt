@@ -170,24 +170,30 @@ fun RegisterScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        Button(
-            onClick = {
-                val newUser = User(
-                    login = login,
-                    password = password,
-                    fio = fio,
-                    birth = birth,
-                    gender = gender,
-                    avatarColor = avatarColor,
-                    description = ""
-                )
-                viewModel.register(newUser) {
-                    onRegisterSuccess()
-                }
-            }, enabled = isFormValid,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Зарегистрироваться")
+        if (viewModel.isLoading) {
+            CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+        } else {
+            Button(
+                onClick = {
+                    val newUser = User(
+                        login = login,
+                        password = password,
+                        fio = fio,
+                        birth = birth,
+                        gender = gender,
+                        avatarColor = avatarColor,
+                        description = ""
+                    )
+                    viewModel.register(newUser) {
+                        onRegisterSuccess()
+                    }
+                }, enabled = isFormValid,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Зарегистрироваться")
+            }
         }
     }
 }

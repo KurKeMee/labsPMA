@@ -68,9 +68,9 @@ fun ProfileScreen(
             )
             Button(
                 onClick = {
-                    viewModel.changeDescription(
-                        description, user.id,
-                    )
+//                    viewModel.changeDescription(
+//                        description, user.id,
+//                    )
                 },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Изменить") }
