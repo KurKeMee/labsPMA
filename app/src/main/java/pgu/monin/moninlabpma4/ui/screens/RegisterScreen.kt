@@ -1,5 +1,9 @@
 package pgu.monin.moninlabpma4.ui.screens
 
+import android.graphics.Bitmap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,6 +17,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -20,6 +27,8 @@ import androidx.compose.ui.unit.sp
 import pgu.monin.moninlabpma4.R
 import pgu.monin.moninlabpma4.data.User
 import pgu.monin.moninlabpma4.ui.AppViewModel
+import java.io.File
+import java.io.FileOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -39,8 +48,18 @@ fun RegisterScreen(
     var birth by rememberSaveable { mutableStateOf("") }
     var gender by rememberSaveable { mutableStateOf("") }
     var avatarColor by rememberSaveable { mutableIntStateOf(avatarColors.first()) }
-
+    var avatarBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var avatarUriPath by remember { mutableStateOf<String?>(null) }
     var showDatePicker by remember { mutableStateOf(false) }
+    val context = LocalContext.current;
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap ->
+        if (bitmap != null) {
+            avatarBitmap = bitmap
+            avatarUriPath = saveImageToInternalStorage(context, bitmap)
+        }
+    }
 
     val isFormValid =
         login.isNotBlank() && password.isNotBlank() && fio.isNotBlank() && birth.isNotBlank() && gender.isNotBlank()
@@ -158,17 +177,28 @@ fun RegisterScreen(
         }
 
         Spacer(Modifier.height(16.dp))
-        Text("Аватар (нажми, чтобы сменить)")
+        Text("Аватар:")
         Spacer(Modifier.height(8.dp))
 
         Box(
             modifier = Modifier
                 .size(120.dp)
                 .clip(CircleShape)
-                .background(Color(avatarColor))
-                .clickable { avatarColor = avatarColors.random() })
-
-        Spacer(Modifier.height(24.dp))
+                .background(if (avatarBitmap == null) Color(avatarColor) else Color.Transparent)
+                .clickable { cameraLauncher.launch(null) },
+            contentAlignment = Alignment.Center
+        ) {
+            if (avatarBitmap != null) {
+                Image(
+                    bitmap = avatarBitmap!!.asImageBitmap(),
+                    contentDescription = "Аватар",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            } else {
+                Text("Нажмите\nдля фото", textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = Color.White)
+            }
+        }
 
         if (viewModel.isLoading) {
             CircularProgressIndicator(
@@ -184,7 +214,8 @@ fun RegisterScreen(
                         birth = birth,
                         gender = gender,
                         avatarColor = avatarColor,
-                        description = ""
+                        description = "",
+                        avatarUri = avatarUriPath,
                     )
                     viewModel.register(newUser) {
                         onRegisterSuccess()
@@ -196,4 +227,13 @@ fun RegisterScreen(
             }
         }
     }
+}
+
+fun saveImageToInternalStorage(context: android.content.Context, bitmap: Bitmap): String {
+    val file = File(context.filesDir, "avatar_${System.currentTimeMillis()}.jpg")
+    val stream = FileOutputStream(file)
+    bitmap.compress(Bitmap.CompressFormat.JPEG, 90, stream)
+    stream.flush()
+    stream.close()
+    return file.absolutePath // Возвращаем путь к файлу
 }

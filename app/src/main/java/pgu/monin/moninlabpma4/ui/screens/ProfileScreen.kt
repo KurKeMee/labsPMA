@@ -43,12 +43,7 @@ fun ProfileScreen(
         Text(stringResource(R.string.profile_title), fontSize = 24.sp)
         Spacer(Modifier.height(16.dp))
 
-        Box(
-            modifier = Modifier
-                .size(120.dp)
-                .clip(CircleShape)
-                .background(Color(user.avatarColor))
-        )
+        UserAvatar(user)
 
         Spacer(Modifier.height(16.dp))
         Text("${stringResource(R.string.label_login)}: ${user.login}")

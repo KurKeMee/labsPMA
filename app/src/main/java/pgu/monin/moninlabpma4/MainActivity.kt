@@ -17,7 +17,7 @@ import pgu.monin.moninlabpma4.data.User
 import pgu.monin.moninlabpma4.ui.AppViewModel
 import pgu.monin.moninlabpma4.ui.screens.*
 
-enum class Screen { WELCOME, MENU, SETTINGS, PROFILE, REGISTER, USER_LIST, ADMIN, LOG }
+enum class Screen { WELCOME, MENU, SETTINGS, PROFILE, REGISTER, USER_LIST, ADMIN, LOG, GAME }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
 
                         Screen.MENU -> MenuScreen(
                             isAdmin = viewModel.currentUser?.isAdmin == true,
-                            onStart = { screen = Screen.USER_LIST },
+                            onStart = { screen = Screen.GAME },
                             onProfile = {
                                 targetProfileUser = viewModel.currentUser
                                 screen = Screen.PROFILE
@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
                                 viewModel.logout()
                                 screen = Screen.WELCOME
                             })
-
+                        Screen.GAME -> GameScreen(onBack = { screen = Screen.MENU })
                         Screen.REGISTER -> RegisterScreen(
                             viewModel = viewModel, onRegisterSuccess = { screen = Screen.WELCOME })
 
